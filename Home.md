@@ -13,4 +13,4 @@ For version 4, we started using the prototypejs framework and added JavaScript s
 
 Now while prototypejs does it's job, it appears to be quite inactive - or hibernating as the author says. On the other side, jQuery is pretty similar in functionality but has a broader support from the community and a larger number of libraries. So we are now going to switch to jQuery for version 5 of jWic, which will also be hosted on Github now.
 
-[jWic-Fundamentals](jWic-Fundamentals)
+[jWic-Fundamentals](/xwic/jWic/wiki/jWic-Fundamentals)
