@@ -12,3 +12,5 @@ jWic has first been published 2005 on SourceForge and maintained for almost 4 ye
 For version 4, we started using the prototypejs framework and added JavaScript support to controls. This allowed controls to execute JavaScript on certain events such as updating or destroying a control. With this enhancement, it was possible to build way more interactive controls, such as the Combo control.
 
 Now while prototypejs does it's job, it appears to be quite inactive - or hibernating as the author says. On the other side, jQuery is pretty similar in functionality but has a broader support from the community and a larger number of libraries. So we are now going to switch to jQuery for version 5 of jWic, which will also be hosted on Github now.
+
+[jWic-Fundamentals](jWic-Fundamentals)
