@@ -16,6 +16,22 @@ Technically, there are three layers of CSS customization:
 
 As mentioned, you should not touch the core styles unless necessary, but work with themes and custom styles. To get started with a complete new theme, you might want to consider the jQuery UI Themeroller (http://jqueryui.com/themeroller/).
 
+## Custom Styles
 
+In the folder you run the application(s) from, you have the file `jwic.page` which specifies your application specific JavaScript and CSS files. In this file, you can add your files like this:
 
+    #parse("jwic/include.header.vtl")
+    ## add your custom META, SCRIPT or LINK tags here
+    <link rel="stylesheet" type="text/css" href="demo.css">
+    <link rel="stylesheet" type="text/css" href="themes/${context.themeName}/theme.css">
+    <SCRIPT LANGUAGE="JavaScript" SRC="demo.js"></SCRIPT>
+    	
+    #parse("jwic/include.body.vtl")
+    
+    <!-- content -->
+    $content.render()
+    <!-- /content -->
+    #parse("jwic/include.footer.vtl")
+
+Since the file is a velocity template itself, you can inject the themeName property into the path or filename of your references, like it is done for the second css file.
 
