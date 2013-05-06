@@ -16,3 +16,4 @@ Now while prototypejs does it's job, it appears to be quite inactive - or hibern
 ## Read More about jWic:
 
 * [jWic Fundamentals](/xwic/jWic/wiki/jWic-Fundamentals)
+* [Themes](/xwic/jWic/wiki/jWic-Themes)
