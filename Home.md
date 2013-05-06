@@ -16,4 +16,5 @@ Now while prototypejs does it's job, it appears to be quite inactive - or hibern
 ## Read More about jWic:
 
 * [jWic Fundamentals](/xwic/jWic/wiki/jWic-Fundamentals)
+* [JavaScript support for classes](/xwic/jWic/wiki/JavaScript-Enabled-Controls)
 * [Themes](/xwic/jWic/wiki/Themes)
