@@ -6,4 +6,4 @@ To add behavior to a control, you need to add the annotation `@JavaScriptSupport
     MyControl.vtl
     MyControl.js
 
-The JS file is a velocity template itself, that is merged with the control before it is send together with the updated vtl code to the client.
+The JS file is a velocity template itself, that is merged with the control before it is send together with the updated vtl code to the client. [Open standard JavaScript Template](/xwic/jWic/blob/master/jWic/doc/BasicControlScript.js)
