@@ -18,7 +18,7 @@ As mentioned, you should not touch the core styles unless necessary, but work wi
 
 ## Custom Styles
 
-In the folder you run the application(s) from, you have the file `jwic.page` which specifies your application specific JavaScript and CSS files. In this file, you can add your files like this:
+In the folder you run the application(s) from, you have the file `jwic.page` which specifies your application specific JavaScript and CSS files. The file typically looks like this:
 
     #parse("jwic/include.header.vtl")
     ## add your custom META, SCRIPT or LINK tags here
