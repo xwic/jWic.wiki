@@ -7,11 +7,7 @@ The collection of standard jWic controls has built-in Ajax functionality to enha
 the end-user experience. Developers can also implement their own jWic controls and 
 combine and incorporate them into their web applications.
 
-jWic has first been published 2005 on SourceForge and maintained for almost 4 years. While we did not release a version since then, development continued as we keep on using the framework.
-
-For version 4, we started using the prototypejs framework and added JavaScript support to controls. This allowed controls to execute JavaScript on certain events such as updating or destroying a control. With this enhancement, it was possible to build way more interactive controls, such as the Combo control.
-
-Now while prototypejs does it's job, it appears to be quite inactive - or hibernating as the author says. On the other side, jQuery is pretty similar in functionality but has a broader support from the community and a larger number of libraries. So we are now going to switch to jQuery for version 5 of jWic, which will also be hosted on Github now.
+jWic is useful for buliding applications run on a browser. It's component driven architecture makes it useful when building complex and large applications. This is where the ability to re-use components pays off the most, even though that you can of course also use it to build just a single-page form.
 
 ## Read More about jWic:
 
