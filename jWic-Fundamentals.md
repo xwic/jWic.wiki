@@ -18,7 +18,7 @@ A control lives in a hierarchy of controls and containers. Therefore, the contro
 
 Sample:
 
-    ButtonControl button = new ButtonControl(container, "abortButton");
+    Button button = new Button(container, "abortButton");
     button.setTitle("Abort");
 
 A control must implement a constructor with the arguments for the container the control should be added to and the name of the control. After the super(..) constructor has been invoked, the control may then initialise itself.
