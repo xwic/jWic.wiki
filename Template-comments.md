@@ -1,4 +1,7 @@
-It's a bad idea to comment html inside template files. For instance, if a template contains
+It's a bad idea to comment html inside template files. 
+The reason is that the velocity template engine is not configured to ignore html comments. It will parse and transport code that was meant to be ignored.
+
+Any function call inside html commented code will still execute and you don't generally want that.
 
     	<tr>
     		<td style="width: 120px">Start Date</td>
