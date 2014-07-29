@@ -41,7 +41,7 @@ Now, if we have
     		<td colspan=2>$insert.control("startDate")</td>
     	</tr>
 
-We will get the expected output
+The commented code never gets parsed and we will get the expected output
 
     <tr>
         <td style="width: 120px">Start Date</td>
