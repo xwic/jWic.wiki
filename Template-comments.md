@@ -9,7 +9,7 @@ Any function call inside html commented code will still execute and you don't ge
     		<td colspan=2>$insert.control("startDate")</td>
     	</tr>
 
-The generated content will be 
+Will be parsed as 
 
     <tr>
         <td style="width: 120px">Start Date</td>
