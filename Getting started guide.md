@@ -12,6 +12,6 @@ It can be done easily in the following steps:
 
 3. For Tomcat deployment put jwic-samples.war from target folder to %CATALINA_HOME%/webapps/ to ROOT folder.
 
-For Jetty deployment TBD
+    For Jetty deployment TBD
 
 4. Open browser by `http://localhost:8080/demo/demo.xwic`
