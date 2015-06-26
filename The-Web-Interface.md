@@ -1,5 +1,3 @@
-### Abstracting jWic from the Web
-
 One of the goals for jWic is to abstract the application from the surrounding environment. To reach this goal, jWic packs an application into kind of a nutshell, that has a clear interface to the outer world. But in the end, jWic applications still run in a browser, so how is this abstraction made?
 
 The most important difference to a common web application is that the application instance is kept alive in the server’s memory during it’s lifetime (unless it is serialized out to disk in the meantime). When the user does some action in your application, eg. clicks a link, the page is submitted to the DispatcherServlet. The content of the page is actually contained within a form tag with the session ID stored in the form, so that the dispatcher can retrieve the matching SessionContext to update the state of the controls.
