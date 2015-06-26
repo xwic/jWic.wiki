@@ -143,3 +143,5 @@ The abstract class Page is extending the ControlContainer, adding a few special 
 The Page control can specify the title of the html-page and receives client specific information about the visible width and height of the frame the application runs in as well as the top and left scrolling position of the page. The width and height of the frame enables controls to adjust their layout. The scrolling position is used to reposition the html page to the place it was before the submit.
 
 If the top control is not the Page class or a subclass of it, this information is lost and after each submit, the html page is positioned at the top left position. Therefore, it is highly recommend that your top-controls inherit from the Page class. Imagine how annoying it is for the user when digging down a big tree, scrolling down over and over again.
+
+Continue reading about [The Web Interface](/xwic/jWic/wiki/The-Web-Interface)
