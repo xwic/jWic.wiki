@@ -46,3 +46,68 @@ This makes a control independent from other controls on the form. It is very imp
 A Field object provides a ValueChangedEvent, that is fired when the value has changed. 
 
 > Note that there is a standard jWic control for every standard HTML field like input, select and textarea. As long as those standard controls fulfil your requirements, you wont have to deal with the Field object.
+
+# Handling Actions
+
+Most controls provide the user with some sort a interface that may trigger an event. Such an element might be a button or a link that can be clicked by the user. Whenever a user (or script) performs an action, the information must be submitted to the server, including the information which control is responsible and what kind of action has happened. 
+
+The submit is performed by a JavaScript function defined by the framework. The syntax looks like this:
+
+    JWic.fireAction(controlId, action, parameter);
+
+In older jWic versions, this function was called like links that got constructed using the controls createActionURL method. This method however, is no longer the preferred way and may get deprecated in future version. Instead, it is recommended for the control to attach the behavior via a separate .js code or to directly embed it. Here are a few ways how controls can trigger actions:
+
+Directly embed the JS link (template):
+
+    <button onClick="JWic().fireAction('$control.controlID', 'click', '')">Click Me</button>
+
+Attach to the event using a separate JavaScript control file:
+
+    # MyControl.vtl: 
+    <button id="**my_**$control.controlID">Click Me</button>
+
+And the JavaScript control file:
+
+    # MyControl.js
+    {
+        afterUpdate: function(element) {
+            var btn = JWic.$('**my_**$control.controlID');
+            if (btn) { 
+                btn.click(function(event) {
+                    JWic.fireAction('$control.controlID', 'click', '')
+                });
+            }
+        }
+    }
+
+This method is no longer recommended (but you may still see it):
+
+    <a href="$control.createActionURL("clicked", "")">$control.title</a>
+    # Results in:
+    <a href="javascript:JWic.fireAction('app.mylink', 'clicked', '')">link</a>
+
+The JavaScript function saves these parameters in hidden fields and submits the form. The dispatcher will then get the specified control and call the controls actionPerformed(String action, String acpara) method. The default implementation of this methods will then try to find a method that starts with ‘action’ followed by the actionId and invokes it. The code for the above action would look like the following code:
+
+    public void actionClicked(String parameter) {
+        notifySelectionListeners();
+    }
+
+If the method does not expect parameter values, the String argument can be omitted:
+
+    public void actionClicked() {
+        notifySelectionListeners();
+    }
+
+If both methods exist, the method that takes a String argument is preferred.
+
+If you do not wish to make use of this action delegation, you can override the actionPerformed method and handle the several actions on your own.
+
+Sample:
+
+    public void actionPerformed(String actionId, String parameter) {
+        if (actionId.equals("clicked")) {
+            notifySelectionListeners();
+        } else if (actionId.startsWith("..")) {
+            ...
+        }
+    }
