@@ -29,9 +29,11 @@ The velocity template that renders the HTML code must use the Field objects prop
     <input name="$field.id" value="$jwic.formatInp($field.value)">
 
 The resulting HTML code could look like this:
+
     <input name="fld_controlid.name" value="Default Value">
 
 The control could access the field using this piece of code:
+
     public String getText() {
         return field.getValue();
     }
