@@ -33,8 +33,26 @@ The default place for these files is the =WEB-INF/jwic/ctrl_vtls= directory.
 The Velocity context is a kind of map that holds the java objects that may be referenced from within the templates. The Velocity renderers offer the following objects to be used:
 
 |Id|Description|
-|jwic|An instance of the JWicTools class, which provides general features like formatting.
-|control|The control being rendered. |
-|insert|If the control being rendered is a ControlContainer, this object is used to insert a child at the specified position.|
+|$jwic|An instance of the JWicTools class, which provides general features like formatting.
+|$control|The control being rendered. |
+|$insert|If the control being rendered is a ControlContainer, this object is used to insert a child at the specified position.|
 
+*** Samples:
 
+Read the property userName from the control being rendered:
+#+BEGIN_EXAMPLE
+Hello $control.userName, how are you?
+#+END_EXAMPLE
+Insert two child controls:
+#+BEGIN_EXAMPLE
+<table width="100%">
+	<tr>
+		<td valign="top">$insert.control("tree")</td>
+		<td valign="top">$insert.control("table")</td>
+	</tr>
+</table>
+#+END_EXAMPLE
+Format the property description to be placed in an input field:
+#+BEGIN_EXAMPLE
+<textarea>$jwic.formatInp($control.description)</textarea>
+#+END_EXAMPLE
