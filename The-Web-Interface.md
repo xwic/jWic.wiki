@@ -57,7 +57,7 @@ The submit is performed by a JavaScript function defined by the framework. The s
 
 In older jWic versions, this function was called like links that got constructed using the controls createActionURL method. This method however, is no longer the preferred way and may get deprecated in future version. Instead, it is recommended for the control to attach the behavior via a separate .js code or to directly embed it. Here are a few ways how controls can trigger actions:
 
-**Way 1**: Attach to the event using a separate JavaScript control file:
+**Way 1**: Attach to the event using a separate JavaScript control file (Also see [JavaScript Support](/xwic/jWic/wiki/JavaScript-Enabled-Controls))
 
     # MyControl.vtl: 
     <button id="my_$control.controlID">Click Me</button>
