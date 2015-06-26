@@ -33,6 +33,7 @@ The default place for these files is the =WEB-INF/jwic/ctrl_vtls= directory.
 The Velocity context is a kind of map that holds the java objects that may be referenced from within the templates. The Velocity renderers offer the following objects to be used:
 
 |Id|Description|
+|---+---|
 |$jwic|An instance of the JWicTools class, which provides general features like formatting.
 |$control|The control being rendered. |
 |$insert|If the control being rendered is a ControlContainer, this object is used to insert a child at the specified position.|
@@ -55,4 +56,33 @@ Insert two child controls:
 Format the property description to be placed in an input field:
 #+BEGIN_EXAMPLE
 <textarea>$jwic.formatInp($control.description)</textarea>
+#+END_EXAMPLE
+
+** OuterContainerRenderer
+
+Most container controls use templates to arrange their child controls. To do this, containers are usually overridden and a new template is provided or the templateName property is changed. To give controls the possibility to provide a kind of border around the custom template, the OuterContainerRenderer can be used. 
+
+Controls using this renderer must implement the IOuterLayout interface, which defines a getOuterTemplateName() method. This method must return a valid template name to be used by the OuterContainerRenderer. 
+
+The velocity context for the outer template contains an object named content, that provides the method render() to render the inner content.
+
+Sample:
+#+BEGIN_EXAMPLE
+<table border="1">
+	<tr>
+		<th>$control.title</th>
+	</tr>
+	<tr>
+		<td>$content.render()</td>
+	</tr>
+</table>
+#+END_EXAMPLE
+
+To tell the runtime to use the OuterContainerRenderer instead of the default renderer, the property rendererId must be set to "jwic.renderer.OuterContainer". This value is also available as constant defined in the Control class.
+
+Sample:
+#+BEGIN_EXAMPLE
+	public MyControl() {
+		setRendererId(DEFAULT_OUTER_RENDERER);
+	}
 #+END_EXAMPLE
