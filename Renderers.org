@@ -1,6 +1,6 @@
-Each visible control is rendered to HTML-code to become a part of the page. To decuple the controls from the rendering, jWic uses renderers that create HTML code based on the controls properties. A control defines the type of renderer that should be used by the `rendererId` property. The runtime will then map this `rendererId` to a configured renderer implementation. 
+Each visible control is rendered to HTML-code to become a part of the page. To decuple the controls from the rendering, jWic uses renderers that create HTML code based on the controls properties. A control defines the type of renderer that should be used by the =rendererId= property. The runtime will then map this =rendererId= to a configured renderer implementation. 
 
-The default rendererId is `jwic.renderer.default`, which is mapped by default to the basic velocity renderer. See 4.1 Server Configuration for details.
+The default rendererId is =jwic.renderer.default=, which is mapped by default to the basic velocity renderer. See 4.1 Server Configuration for details.
 
 As a renderer is quit generic, each control comes with a `templateName` property so that the renderer can choose a template and merge it with the control. If the templateName property is not explicitly set, the classname is returned. In the end, it is up to the renderer implementation how to use the template name. Each renderer may have its own strategy how to load the right template. 
 
@@ -85,4 +85,18 @@ Sample:
 	public MyControl() {
 		setRendererId(DEFAULT_OUTER_RENDERER);
 	}
+#+END_EXAMPLE
+
+** SelfRenderer
+
+Instead of using a template, controls may instead render the HTML code themselves. In order to do so, the control must implement the =ISelfRenderingControl= interface and set the rendererId to SelfRenderer.RENDERER_ID.
+
+#+BEGIN_EXAMPLE
+    public MyControl() {
+        setRendererId(SelfRenderer.RENDERER_ID);
+    }
+    public void render(RenderContext renderContext) {
+        PrintWriter writer = renderContext.getWriter();
+        writer.print("<p>Your HTML Code goes here!</p>");
+    }
 #+END_EXAMPLE
