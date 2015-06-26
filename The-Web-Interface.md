@@ -47,7 +47,7 @@ A Field object provides a ValueChangedEvent, that is fired when the value has ch
 
 > Note that there is a standard jWic control for every standard HTML field like input, select and textarea. As long as those standard controls fulfil your requirements, you wont have to deal with the Field object.
 
-# Handling Actions
+## Handling Actions
 
 Most controls provide the user with some sort a interface that may trigger an event. Such an element might be a button or a link that can be clicked by the user. Whenever a user (or script) performs an action, the information must be submitted to the server, including the information which control is responsible and what kind of action has happened. 
 
@@ -60,14 +60,14 @@ In older jWic versions, this function was called like links that got constructed
 **Way 1**: Attach to the event using a separate JavaScript control file:
 
     # MyControl.vtl: 
-    <button id="**my_**$control.controlID">Click Me</button>
+    <button id="my_$control.controlID">Click Me</button>
 
 And the JavaScript control file:
 
     # MyControl.js
     {
         afterUpdate: function(element) {
-            var btn = JWic.$('**my_**$control.controlID');
+            var btn = JWic.$('my_$control.controlID');
             if (btn) { 
                 btn.click(function(event) {
                     JWic.fireAction('$control.controlID', 'click', '')
@@ -86,7 +86,7 @@ And the JavaScript control file:
     # Results in:
     <a href="javascript:JWic.fireAction('app.mylink', 'clicked', '')">link</a>
 
-The JavaScript function saves these parameters in hidden fields and submits the form. The dispatcher will then get the specified control and call the controls actionPerformed(String action, String acpara) method. The default implementation of this methods will then try to find a method that starts with ‘action’ followed by the actionId and invokes it. The code for the above action would look like the following code:
+So now what happens when such an event is triggered? The JavaScript function saves these parameters in hidden fields and submits the form via an AJAX call. The dispatcher will then get the specified control and call the controls actionPerformed(String action, String acpara) method. The default implementation of this methods will then try to find a method that starts with ‘action’ followed by the actionId and invokes it. The code for the above action would look like the following code:
 
     public void actionClicked(String parameter) {
         notifySelectionListeners();
@@ -111,3 +111,13 @@ Sample:
             ...
         }
     }
+
+Once the action is handled, the engine will scan the control tree to find any control that is 'dirty' and requires an update on the page. For this it evaluates the `isRequiresRedraw()` method of the control. If the value is true, the control is rendered and the result is send back with the response.
+
+**Important**: If an action has modified your control in a way that it needs to be updated on the client, the control needs to set the `requiredRedraw` flag. The easiest way to do this is to simply call 'requireRedraw()':
+
+    public void doSomeAction() {
+        this.color = color.blur();
+        requireRedraw();
+    }
+
