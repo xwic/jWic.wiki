@@ -1,4 +1,4 @@
-# Abstracting jWic from the Web
+### Abstracting jWic from the Web
 
 One of the goals for jWic is to abstract the application from the surrounding environment. To reach this goal, jWic packs an application into kind of a nutshell, that has a clear interface to the outer world. But in the end, jWic applications still run in a browser, so how is this abstraction made?
 
