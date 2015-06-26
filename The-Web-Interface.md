@@ -57,11 +57,7 @@ The submit is performed by a JavaScript function defined by the framework. The s
 
 In older jWic versions, this function was called like links that got constructed using the controls createActionURL method. This method however, is no longer the preferred way and may get deprecated in future version. Instead, it is recommended for the control to attach the behavior via a separate .js code or to directly embed it. Here are a few ways how controls can trigger actions:
 
-Directly embed the JS link (template):
-
-    <button onClick="JWic().fireAction('$control.controlID', 'click', '')">Click Me</button>
-
-Attach to the event using a separate JavaScript control file:
+**Way 1**: Attach to the event using a separate JavaScript control file:
 
     # MyControl.vtl: 
     <button id="**my_**$control.controlID">Click Me</button>
@@ -80,7 +76,11 @@ And the JavaScript control file:
         }
     }
 
-This method is no longer recommended (but you may still see it):
+**Way 2**: Directly embed the JS link (template):
+
+    <button onClick="JWic().fireAction('$control.controlID', 'click', '')">Click Me</button>
+
+**Way 3**: Use the ''createActionURL method''. Note that this method is no longer recommended (but you may still see it):
 
     <a href="$control.createActionURL("clicked", "")">$control.title</a>
     # Results in:
