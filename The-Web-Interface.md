@@ -76,7 +76,7 @@ And the JavaScript control file:
 
 **Way 2**: Directly embed the JS link (template):
 
-    <button onClick="JWic().fireAction('$control.controlID', 'click', '')">Click Me</button>
+    <button onClick="JWic.fireAction('$control.controlID', 'click', '')">Click Me</button>
 
 **Way 3**: Use the ''createActionURL method''. Note that this method is no longer recommended (but you may still see it):
 
