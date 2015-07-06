@@ -58,6 +58,8 @@ Format the property description to be placed in an input field:
 <textarea>$jwic.formatInp($control.description)</textarea>
 #+END_EXAMPLE
 
+Please note that Velocity does not understand HTML comments. If you want to comment-out something, use Velocity comment. See [[/xwic/jWic/wiki/Template-comments][Template Comments]] for details.
+
 ** OuterContainerRenderer
 
 Most container controls use templates to arrange their child controls. To do this, containers are usually overridden and a new template is provided or the templateName property is changed. To give controls the possibility to provide a kind of border around the custom template, the OuterContainerRenderer can be used. 
