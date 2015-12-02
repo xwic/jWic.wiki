@@ -7,7 +7,11 @@ The collection of standard jWic controls has built-in Ajax functionality to enha
 the end-user experience. Developers can also implement their own jWic controls and 
 combine and incorporate them into their web applications.
 
-jWic is useful for buliding applications run on a browser. It's component driven architecture makes it useful when building complex and large applications. This is where the ability to re-use components pays off the most, even though that you can of course also use it to build just a single-page form.
+jWic is useful for building applications run on a browser. It's component driven architecture makes it useful when building complex and large applications. This is where the ability to re-use components pays off the most, even though that you can of course also use it to build just a single-page form.
+
+## Life Demo Application:
+
+* [Demo Application](http://www.jwic.de/samples/demo/demo.xwic)
 
 ## Read More about jWic:
 
