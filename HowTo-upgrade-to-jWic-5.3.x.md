@@ -10,7 +10,9 @@ Beside that we also decided to move jwic web resources like images, js-files, et
 
 ## Upgrade guide (step-by-step)
 
-1. On your existing project, first thing you have to do is to set new jWic version in main pom.xml
+1. On your existing project, first thing you have to do is to set new jWic version in 
+
+main pom.xml:
 
     <mvnDependencyVersionxWicjWic>5.3.0</mvnDependencyVersionxWicjWic>
 
@@ -26,7 +28,9 @@ Beside that we also decided to move jwic web resources like images, js-files, et
       <version>${mvnDependencyVersionxWicjWic}</version>
     </dependency>
 
-2. Please also add the jwic-web project reference. Here we did add the resources
+2. Please also add the jwic-web project reference. 
+
+Here we did add the resources:
 
     <dependency>
       <groupId>de.xwic.jwic</groupId>
@@ -36,7 +40,9 @@ Beside that we also decided to move jwic web resources like images, js-files, et
 
 3. Open pom.xml of your server project and also add the jwic-web dependency here so that the jar gets included
 
-4. Open web.xml of your server project. Here we need to register classpath resource loader similar to cp loader for static js-files. Please add here the following:
+4. Open web.xml of your server project. Here we need to register classpath resource loader similar to cp loader for static js-files. 
+
+Please add here the following:
 
     <servlet>
       <servlet-name>cpres</servlet-name>
@@ -66,7 +72,9 @@ Beside that we also decided to move jwic web resources like images, js-files, et
     <url-pattern>/jwic/*</url-pattern>
   </servlet-mapping>
 
-5. As a last configuration step we also have to make sure that velocity.WebEngine.properties gets updated. You should find the file in WEB-INF/jwic folder within your server project. Please set following configuration:
+5. As a last configuration step we also have to make sure that velocity.WebEngine.properties gets updated. You should find the file in WEB-INF/jwic folder within your server project. 
+
+Please set following configuration:
 
     runtime.log=${rootPath}/WEB-INF/velocity.WebEngine.log
     resource.loader=file, class
