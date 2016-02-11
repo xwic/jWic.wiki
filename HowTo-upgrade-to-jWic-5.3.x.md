@@ -10,7 +10,7 @@ Beside that we also decided to move jwic web resources like images, js-files, et
 
 ## Upgrade guide (step-by-step)
 
-1. On your existing project, first thing you have to do is to set new jWic version in 
+### On your existing project, first thing you have to do is to set new jWic version in 
 
 main pom.xml:
 
@@ -28,7 +28,7 @@ main pom.xml:
       <version>${mvnDependencyVersionxWicjWic}</version>
     </dependency>
 
-2. Please also add the jwic-web project reference. 
+### Please also add the jwic-web project reference. 
 
 Here we did add the resources:
 
@@ -38,9 +38,9 @@ Here we did add the resources:
       <version>${mvnDependencyVersionxWicjWic}</version>
     </dependency>
 
-3. Open pom.xml of your server project and also add the jwic-web dependency here so that the jar gets included
+### Open pom.xml of your server project and also add the jwic-web dependency here so that the jar gets included
 
-4. Open web.xml of your server project. Here we need to register classpath resource loader similar to cp loader for static js-files. 
+### Open web.xml of your server project. Here we need to register classpath resource loader similar to cp loader for static js-files. 
 
 Please add here the following:
 
@@ -72,7 +72,7 @@ Please add here the following:
     <url-pattern>/jwic/*</url-pattern>
   </servlet-mapping>
 
-5. As a last configuration step we also have to make sure that velocity.WebEngine.properties gets updated. You should find the file in WEB-INF/jwic folder within your server project. 
+### As a last configuration step we also have to make sure that velocity.WebEngine.properties gets updated. You should find the file in WEB-INF/jwic folder within your server project. 
 
 Please set following configuration:
 
