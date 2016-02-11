@@ -62,15 +62,15 @@ Please add here the following:
       </init-param>
     </servlet>
 
-  <servlet-mapping>
-    <servlet-name>cpres</servlet-name>
-    <url-pattern>/cp/*</url-pattern>
-  </servlet-mapping>
+    <servlet-mapping>
+      <servlet-name>cpres</servlet-name>
+      <url-pattern>/cp/*</url-pattern>
+    </servlet-mapping>
 
-  <servlet-mapping>
-    <servlet-name>jwicres</servlet-name>
-    <url-pattern>/jwic/*</url-pattern>
-  </servlet-mapping>
+    <servlet-mapping>
+      <servlet-name>jwicres</servlet-name>
+      <url-pattern>/jwic/*</url-pattern>
+    </servlet-mapping>
 
 * As a last configuration step we also have to make sure that velocity.WebEngine.properties gets updated. You should find the file in WEB-INF/jwic folder within your server project. 
 
