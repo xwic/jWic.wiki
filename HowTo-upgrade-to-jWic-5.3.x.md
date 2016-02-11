@@ -13,14 +13,14 @@ Beside that we also decided to move jwic web resources like images, js-files, et
 1. On your existing project, first thing you have to do is to set new jWic version 
 
 
-`<dependency>
-<groupId>de.xwic.jwic</groupId>
-<artifactId>jwic-core</artifactId>
-<version>${mvnDependencyVersionxWicjWic}</version>
-</dependency>
-`
-			<dependency>
-				<groupId>de.xwic.jwic</groupId>
-				<artifactId>jwic-controls</artifactId>
-				<version>${mvnDependencyVersionxWicjWic}</version>
-			</dependency>
+  <dependency>
+  <groupId>de.xwic.jwic</groupId>
+  <artifactId>jwic-core</artifactId>
+  <version>${mvnDependencyVersionxWicjWic}</version>
+  </dependency>
+
+  <dependency>
+  <groupId>de.xwic.jwic</groupId>
+  <artifactId>jwic-controls</artifactId>
+  <version>${mvnDependencyVersionxWicjWic}</version>
+  </dependency>
