@@ -19,3 +19,4 @@ jWic is useful for building applications run on a browser. It's component driven
 * [The Web Interface](/xwic/jWic/wiki/The-Web-Interface)
 * [JavaScript support for classes](/xwic/jWic/wiki/JavaScript-Enabled-Controls)
 * [Themes](/xwic/jWic/wiki/Themes)
+* [Upgrade to 5.3.x](/xwic/jWic/wiki/)
