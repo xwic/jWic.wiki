@@ -12,6 +12,6 @@ It can be done easily in the following steps:
 
 3. For Tomcat deployment put jwic-samples.war from target folder to %CATALINA_HOME%/webapps/ to ROOT folder.
 
-    For Jetty deployment TBD
+   One easy way to run the samples under Eclipse is to install the [Eclipse Jetty Plugin](http://eclipse-jetty.github.io/). Then you can simply run the sample with the Jetty Launcher and the standard settings.
 
 4. Open browser by `http://localhost:8080/demo/demo.xwic`
