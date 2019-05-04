@@ -11,7 +11,7 @@ jWic is useful for building applications run on a browser. It's component driven
 
 ## Life Demo Application:
 
-* [Demo Application](http://www.jwic.de/samples/demo/demo.xwic)
+* [Demo Application](http://www.jwic.de/samples/demo/demo.xwic) is currently down due to migration
 
 ## Read More about jWic:
 
